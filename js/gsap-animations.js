@@ -73,21 +73,34 @@
     var heroImg = hero.querySelector('.hero-image');
     var particles = hero.querySelector('.hero-particles');
 
+    var targets = [];
+    function track(t) { if (t) targets.push(t); }
+
     var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
     if (title && hasSplit) {
       var split = new SplitText(title, { type: 'chars', charsClass: 'gsap-char' });
       tl.from(split.chars, { yPercent: 130, opacity: 0, duration: 0.9, stagger: 0.018 }, 0.15);
+      track(split.chars);
     } else if (title) {
       tl.from(title, { y: 40, opacity: 0, duration: 0.9 }, 0.15);
+      track(title);
     }
 
-    if (subtitle) tl.from(subtitle, { y: 24, opacity: 0, duration: 0.6 }, 0);
-    if (typedWrap) tl.from(typedWrap, { y: 18, opacity: 0, duration: 0.6 }, 0.45);
-    if (tags.length) tl.from(tags, { y: 18, opacity: 0, scale: 0.75, duration: 0.55, stagger: 0.09, ease: 'back.out(2.2)' }, 0.6);
-    if (btns.length) tl.from(btns, { y: 18, opacity: 0, duration: 0.5, stagger: 0.12 }, 0.75);
-    if (heroImg) tl.from(heroImg, { scale: 0.82, opacity: 0, duration: 1.1, ease: 'power2.out' }, 0.25);
-    if (particles) tl.from(particles, { opacity: 0, duration: 1.6 }, 0);
+    if (subtitle) { tl.from(subtitle, { y: 24, opacity: 0, duration: 0.6 }, 0); track(subtitle); }
+    if (typedWrap) { tl.from(typedWrap, { y: 18, opacity: 0, duration: 0.6 }, 0.45); track(typedWrap); }
+    if (tags.length) { tl.from(tags, { y: 18, opacity: 0, scale: 0.75, duration: 0.55, stagger: 0.09, ease: 'back.out(2.2)' }, 0.6); track(tags); }
+    if (btns.length) { tl.from(btns, { y: 18, opacity: 0, duration: 0.5, stagger: 0.12 }, 0.75); track(btns); }
+    if (heroImg) { tl.from(heroImg, { scale: 0.82, opacity: 0, duration: 1.1, ease: 'power2.out' }, 0.25); track(heroImg); }
+    if (particles) { tl.from(particles, { opacity: 0, duration: 1.6 }, 0); track(particles); }
+
+    // Filet de sécurité : sur un onglet/appareil qui saute une frame
+    // d'animation (page très chargée au premier rendu), on force l'état
+    // final visible une fois la durée prévue écoulée — le hero ne doit
+    // jamais rester masqué ou figé à mi-animation.
+    setTimeout(function () {
+      targets.forEach(function (t) { gsap.set(t, { clearProps: 'all' }); });
+    }, (tl.duration() + 0.4) * 1000);
   }
 
   /* ------------------------------------------------------------------
@@ -110,6 +123,8 @@
       }
 
       var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+      var revealTargets = words && words.length ? words : [heading];
+      if (para) revealTargets = revealTargets.concat([para]);
 
       if (words && words.length) {
         tl.from(words, { yPercent: 115, opacity: 0, duration: 0.65, stagger: 0.045 });
@@ -118,15 +133,24 @@
       }
       if (para) tl.from(para, { y: 14, opacity: 0, duration: 0.5 }, '-=0.3');
 
+      // Filet de sécurité (voir initHeroIntro) : garantit que le titre
+      // reste lisible même si un tick d'animation saute.
+      function safety() {
+        setTimeout(function () {
+          revealTargets.forEach(function (t) { gsap.set(t, { clearProps: 'all' }); });
+        }, (tl.duration() + 0.4) * 1000);
+      }
+
       if (hasST) {
         ScrollTrigger.create({
           trigger: wrap,
           start: 'top 85%',
           once: true,
-          onEnter: function () { tl.play(); }
+          onEnter: function () { tl.play(); safety(); }
         });
       } else {
         tl.play();
+        safety();
       }
     });
   }

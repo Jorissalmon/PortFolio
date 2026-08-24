@@ -225,6 +225,16 @@ function initializeBackToTop() {
 }
 
 /**
+ * Met à jour l'année courante dans le footer (#currentYear)
+ */
+function initializeYearUpdate() {
+  const yearEl = document.getElementById('currentYear');
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+}
+
+/**
  * Initialise la bibliothèque AOS pour les animations au défilement
  */
 function initializeAOS() {

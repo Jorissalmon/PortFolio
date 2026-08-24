@@ -7,6 +7,33 @@
 * ============================================================
 */
 
+/* ------------------------------------------------------------
+ * GSAP animation layer (js/gsap-animations.js)
+ * ---------------------------------------------------------- */
+
+/* SplitText words/chars need inline-block to be transform-able */
+.gsap-word, .gsap-char { display: inline-block; }
+
+/* Growing line drawn behind the experience timeline on scroll */
+.timeline-progress {
+    position: absolute;
+    width: 3px;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -1.5px;
+    background: linear-gradient(180deg, #bc13fe, #00f3ff);
+    border-radius: 3px;
+    transform-origin: top center;
+    transform: scaleY(0);
+    z-index: 1;
+    pointer-events: none;
+    box-shadow: 0 0 8px rgba(188, 19, 254, 0.5);
+}
+@media (max-width: 991px) {
+    .timeline-progress { left: 40px; margin-left: 0; }
+}
+
 :root {
     /* Extra design tokens layered on top of the neon palette */
     --e-radius: 18px;

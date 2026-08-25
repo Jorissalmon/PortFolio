@@ -168,6 +168,16 @@ a:hover {
     filter: drop-shadow(0 0 20px rgba(110, 0, 255, 0.3));
 }
 
+/* background-clip/background-image aren't inherited: SplitText wraps each
+   character in its own element, so without this the chars would fall back
+   to an inherited transparent fill with no gradient behind it (invisible). */
+.hero-content .title .gsap-char {
+    background: inherit;
+    -webkit-background-clip: inherit;
+    background-clip: inherit;
+    -webkit-text-fill-color: inherit;
+}
+
 .skills .skill-tag {
     background: rgba(188, 19, 254, 0.1);
     color: #e0e0ff;

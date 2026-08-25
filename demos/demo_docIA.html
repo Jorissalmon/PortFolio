@@ -29,7 +29,8 @@
     }
 
     html { scroll-behavior: smooth; }
-    body  { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.65; overflow-x: hidden; }
+    html  { overflow-x: hidden; }
+    body  { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.65; overflow-x: hidden; max-width: 100%; }
 
     /* ── NAV ── */
     nav {
@@ -468,6 +469,30 @@
     /* schema SVG */
     .sv { display: flex; justify-content: center; align-items: center; }
     .sv svg { width: 100%; max-width: 380px; height: auto; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      section { padding: 64px 20px; }
+      .hero { padding: 88px 20px 48px; }
+      .doc-main { grid-template-columns: 140px 1fr; }
+      .doc-sidebar { padding: 14px 10px; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 0 18px; }
+      .nav-links { display: none; }
+      .nav-cta { padding: 7px 14px; font-size: .8rem; }
+      .flow { flex-wrap: wrap; gap: 14px 8px; }
+      .flow-arrow { display: none; }
+      .flow-box { min-width: 84px; padding: 14px 16px; }
+      .tabs { gap: 6px; }
+      .tab { padding: 8px 12px; font-size: .8rem; }
+      .panel.on { gap: 24px; }
+      .panel-vis.doc-full { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+      .doc-shell { min-width: 560px; }
+      .ba-card, .vc { min-width: 0; }
+      .ba-card table.ft { table-layout: fixed; width: 100%; }
+      .ba-card table.ft td, .ba-card table.ft th { overflow-wrap: anywhere; word-break: break-word; }
+    }
   </style>
 </head>
 <body>

@@ -25,7 +25,7 @@
       --radius: 16px;
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
 
     body {
       background-color: var(--bg);
@@ -33,6 +33,7 @@
       font-family: 'Inter', sans-serif;
       line-height: 1.6;
       overflow-x: hidden;
+      max-width: 100%;
     }
 
     body::before, body::after {
@@ -152,7 +153,7 @@
     .hl { color: var(--accent); } .hl2 { color: var(--accent2); }
     .ai-scanning { color: var(--accent); font-weight: 600; margin-bottom: 10px; display: none; }
 
-    .table-wrapper { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .table-wrapper { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
     th { background: rgba(255,255,255,0.02); padding: 12px 16px; font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--border); }
     td { padding: 16px; font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.02); vertical-align: middle; }
@@ -205,6 +206,19 @@
     @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      section { padding: 64px 0; }
+      .hero { padding: 96px 20px 56px; }
+      .p-content { padding: 24px 20px; }
+      .ia-split { grid-template-columns: 1fr; }
+      .dash-container { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .p-tab { min-width: 0; padding: 14px 12px; font-size: .85rem; }
+      .table-wrapper table { min-width: 620px; }
+    }
   </style>
 </head>
 <body>

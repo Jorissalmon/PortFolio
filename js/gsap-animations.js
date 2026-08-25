@@ -40,6 +40,8 @@
     initBackToTopSpin();
     initFormFeedback();
     initGlobalScrollTriggerRefresh();
+    initScrollProgress();
+    initHeroMarquee();
 
     if (canHover && !prefersReduced) {
       initCardTilt();
@@ -115,7 +117,7 @@
       var para = wrap.querySelector('p');
       if (!heading) return;
 
-      if (prefersReduced) return;
+      if (prefersReduced) { wrap.classList.add('visible'); return; }
 
       var words = null;
       if (hasSplit) {
@@ -146,9 +148,10 @@
           trigger: wrap,
           start: 'top 85%',
           once: true,
-          onEnter: function () { tl.play(); safety(); }
+          onEnter: function () { wrap.classList.add('visible'); tl.play(); safety(); }
         });
       } else {
+        wrap.classList.add('visible');
         tl.play();
         safety();
       }
@@ -532,5 +535,42 @@
       t = setTimeout(function () { ScrollTrigger.refresh(); }, 400);
     });
     mo.observe(document.body, { childList: true, subtree: true });
+  }
+
+  /* ------------------------------------------------------------------
+   * 14. Barre de progression de lecture (fixée au-dessus de la navbar)
+   * ---------------------------------------------------------------- */
+  function initScrollProgress() {
+    var fill = document.getElementById('scrollProgressFill');
+    if (!fill) return;
+
+    function update() {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - doc.clientHeight;
+      var pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+      fill.style.width = pct + '%';
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  /* ------------------------------------------------------------------
+   * 15. Bandeau défilant (marquee) des mots-clés sous le hero
+   * ---------------------------------------------------------------- */
+  function initHeroMarquee() {
+    var track = document.querySelector('.hero-marquee-track');
+    if (!track || prefersReduced) return;
+
+    // Le track contient deux copies identiques des mots-clés : on boucle
+    // en glissant exactement une copie (-50%), puis on revient à 0 sans
+    // à-coup visible.
+    gsap.to(track, {
+      xPercent: -50,
+      ease: 'none',
+      duration: 32,
+      repeat: -1
+    });
   }
 })();

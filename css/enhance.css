@@ -34,6 +34,61 @@
     .timeline-progress { left: 40px; margin-left: 0; }
 }
 
+/* Reading progress bar pinned above the navbar */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 1031;
+    background: transparent;
+    pointer-events: none;
+}
+.scroll-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #bc13fe, #00f3ff);
+    box-shadow: 0 0 10px rgba(188, 19, 254, 0.6);
+    transform-origin: left center;
+}
+
+/* Infinite marquee strip of keywords below the hero */
+.hero-marquee {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.03);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 16px 0;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.hero-marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: max-content;
+    will-change: transform;
+}
+.hero-marquee-item {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary, #b0b0cc);
+    white-space: nowrap;
+}
+.hero-marquee-dot {
+    color: #bc13fe;
+    font-size: 0.6rem;
+}
+:root[data-theme="light"] .hero-marquee {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.06);
+}
+:root[data-theme="light"] .hero-marquee-item { color: #4a4a68; }
+
 :root {
     /* Extra design tokens layered on top of the neon palette */
     --e-radius: 18px;
